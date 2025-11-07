@@ -335,4 +335,7 @@ footer .layar-dalam .copyright {
     width: 100%;
     padding-bottom: 30px;
   }
+  nav .menu ul.aktif {
+    display: block;
+  }
 }

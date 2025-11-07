@@ -1,40 +1,30 @@
-//menu
-var tombolMenu = $(".tombol-menu");
-var menu = $("nav .menu ul");
-
-function klikMenu() {
-  tombolMenu.click(function () {
-    menu.toggle();
-  });
-  menu.click(function () {
-    menu.toggle();
-  });
-}
-
 $(document).ready(function () {
-  var width = $(window).width();
-  if (width < 990) {
-    klikMenu();
-  }
-});
+  var tombolMenu = $(".tombol-menu");
+  var menu = $("nav .menu ul");
 
-//check lebar
-$(window).resize(function () {
-  var width = $(window).width();
-  if (width > 989) {
-    menu.css("display", "block");
-    //display:block
-  } else {
-    menu.css("display", "none");
-  }
-  klikMenu();
-});
+  // fungsi klik tombol hamburger
+  tombolMenu.click(function (e) {
+    e.preventDefault();
+    menu.toggleClass("aktif");
+  });
 
-//efek scroll
-$(document).ready(function () {
-  var scroll_pos = 0;
-  $(document).scroll(function () {
-    scroll_pos = $(this).scrollTop();
+  // otomatis menutup menu jika salah satu link diklik (untuk mobile)
+  $("nav .menu ul li a").click(function () {
+    if ($(window).width() < 990) {
+      menu.removeClass("aktif");
+    }
+  });
+
+  // ubah tampilan menu saat lebar layar berubah
+  $(window).resize(function () {
+    if ($(window).width() > 989) {
+      menu.removeAttr("style").removeClass("aktif");
+    }
+  });
+
+  // efek scroll ubah warna navbar
+  $(window).scroll(function () {
+    var scroll_pos = $(this).scrollTop();
     if (scroll_pos > 0) {
       $("nav").addClass("putih");
       $("nav img.hitam").show();
